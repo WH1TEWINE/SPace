@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cosmos — Глубины Вселенной</title>
+    <meta name="description" content="Планеты, галактики и факты о космосе. Реальные снимки NASA и ESA.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <canvas id="stars" aria-hidden="true"></canvas>
+    <div class="nebula" aria-hidden="true"><span class="n1"></span><span class="n2"></span><span class="n3"></span></div>
+    <div class="progress" id="progress"></div>
+
+    <header id="header">
+        <a href="#top" class="logo">COSMOS<span>-</span></a>
+        <nav>
+            <ul id="menu">
+                <li><a href="#planets">Планеты</a></li>
+                <li><a href="#facts">Факты</a></li>
+                <li><a href="#gallery">Галерея</a></li>
+                <li><a href="#contact">Контакт</a></li>
+            </ul>
+        </nav>
+        <button class="burger" id="burger" aria-label="Меню" aria-expanded="false">☰</button>
+    </header>
+
+    <main id="top">
+
+        <section class="hero">
+            <div class="hero__earth" aria-hidden="true"><img id="heroEarth" alt=""></div>
+
+            <div class="hero__content">
+                <p class="eyebrow">Исследуй. Удивляйся. Смотри выше.</p>
+                <h1>ГЛУБИНЫ <span class="accent">ВСЕЛЕННОЙ</span></h1>
+                <p class="hero__text">Мы — маленькая песчинка в бескрайнем океане звёзд. Открой для себя мир, который старше самого времени.</p>
+                <button class="cta magnetic" id="startBtn">Начать путешествие</button>
+            </div>
+
+            <div class="scroll-hint">SCROLL</div>
+        </section>
+
+        <section class="section" id="planets">
+            <div class="container">
+                <p class="label reveal">01 / Солнечная система</p>
+                <h2 class="reveal">Восемь миров</h2>
+
+                <div class="showcase">
+                    <div class="stage" id="stage">
+                        <div class="ring r1"><i></i></div>
+                        <div class="ring r2"><i></i></div>
+                        <div class="ring r3"><i></i></div>
+                        <div class="planet" id="planet"><img id="planetImg" alt=""></div>
+                    </div>
+
+                    <div class="info reveal">
+                        <div class="info__in" id="infoIn">
+                            <span class="count" id="pCount"></span>
+                            <h3 id="pName"></h3>
+                            <p class="ptype" id="pType"></p>
+                            <p class="pdesc" id="pDesc"></p>
+
+                            <div class="size">
+                                <span>Размер (Юпитер = 100%)</span>
+                                <div class="bar"><b id="pBar"></b></div>
+                            </div>
+
+                            <dl class="pfacts" id="pFacts"></dl>
+
+                            <div class="arrows">
+                                <button id="prev" aria-label="Предыдущая планета">←</button>
+                                <button id="next" aria-label="Следующая планета">→</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="picker" id="picker" role="tablist" aria-label="Выбор планеты"></div>
+            </div>
+        </section>
+
+        <!-- Факты -->
+        <section class="section" id="facts">
+            <div class="container">
+                <p class="label reveal">02 / Знаешь ли ты</p>
+                <h2 class="reveal">Интересные факты</h2>
+                <p class="lead reveal">Нажми на карточку, чтобы перевернуть её.</p>
+                <div class="facts" id="factList"></div>
+            </div>
+        </section>
+
+        <section class="section" id="gallery">
+            <div class="container">
+                <p class="label reveal">03 / Снимки</p>
+                <h2 class="reveal">Космическая галерея</h2>
+                <p class="lead reveal">Настоящие фотографии телескопов и космических зондов. Нажми, чтобы увеличить.</p>
+                <div class="gallery" id="galleryGrid"></div>
+            </div>
+        </section>
+
+        <section class="section" id="contact">
+            <div class="container container--narrow center">
+                <p class="label reveal">04 / Контакт</p>
+                <h2 class="reveal">Оставайся на связи</h2>
+                <p class="lead reveal">Напиши нам — расскажем о новых снимках и открытиях.</p>
+
+                <form class="form reveal" id="form" novalidate>
+                    <input type="text" id="name" placeholder="Имя" aria-label="Имя">
+                    <input type="email" id="email" placeholder="Email" required aria-label="Email">
+                    <textarea id="message" rows="4" placeholder="Сообщение" aria-label="Сообщение"></textarea>
+                    <button type="submit" class="cta magnetic">Отправить</button>
+                </form>
+                <p class="form__msg" id="formMsg" role="status"></p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>© <span id="year"></span> Cosmos. Смотри на звёзды.</p>
+        <p class="footer__credits">Изображения: NASA, ESA, Wikimedia Commons. Марс — ESA/MPS/OSIRIS Team (CC BY-SA 3.0 IGO).</p>
+    </footer>
+
+    <dialog class="lightbox" id="lightbox">
+        <button class="lightbox__close" id="lbClose" aria-label="Закрыть">×</button>
+        <img id="lbImg" alt="">
+        <p id="lbCap"></p>
+    </dialog>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
